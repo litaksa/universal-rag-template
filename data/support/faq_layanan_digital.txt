@@ -1,0 +1,16 @@
+FAQ Layanan Digital & Penanganan Transaksi
+=========================================
+
+1. Transaksi Pending
+   - Transaksi yang statusnya pending lebih dari 30 menit otomatis masuk antrian investigasi.
+   - Tim Support wajib memberikan update ke pelanggan maksimal 2 jam setelah status pending.
+
+2. Aturan Auto-Refund
+   - Transaksi yang gagal karena kesalahan sistem akan di-refund otomatis dalam waktu 1x24 jam.
+   - Jika pelanggan meminta refund manual, proses maksimal 3 hari kerja.
+   - Auto-refund tidak berlaku untuk transaksi yang sudah sukses di sisi provider.
+
+3. Jam Cut-off Maintenance Provider
+   - Cut-off maintenance rutin provider adalah pukul 23:00 - 01:00 WIB.
+   - Selama periode cut-off, transaksi baru akan ditolak dengan pesan "Maintenance sedang berlangsung".
+   - Notifikasi maintenance dikirim H-1 via email dan notifikasi aplikasi.

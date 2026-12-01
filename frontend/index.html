@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Universal Multi-Category RAG</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#6366f1',
+            secondary: '#8b5cf6',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 py-10">
+    <!-- Header -->
+    <header class="text-center mb-10">
+      <h1 class="text-4xl font-bold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">
+        Universal Multi-Category RAG
+      </h1>
+      <p class="text-slate-400 mt-2">Tanya dokumen internal Anda dengan aman & anti-halusinasi</p>
+    </header>
+
+    <!-- Config API URL -->
+    <div class="mb-6 p-4 bg-slate-900 rounded-xl border border-slate-800">
+      <label class="block text-sm text-slate-400 mb-1">URL API Backend</label>
+      <input
+        id="apiUrl"
+        type="text"
+        value="http://localhost:8000"
+        class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        placeholder="http://localhost:8000 atau URL deploy Anda"
+      />
+      <p class="text-xs text-slate-500 mt-1">Ubah jika backend di-deploy di tempat lain (Railway, Render, dll)</p>
+    </div>
+
+    <!-- Query Form -->
+    <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800 shadow-2xl">
+      <div class="grid md:grid-cols-3 gap-4 mb-4">
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium text-slate-300 mb-1">Pertanyaan</label>
+          <textarea
+            id="question"
+            rows="3"
+            class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
+            placeholder="Contoh: Apa SLA rekonsiliasi data harian?"
+          ></textarea>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-300 mb-1">Filter Kategori</label>
+          <select
+            id="category"
+            class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          >
+            <option value="all">Semua Kategori</option>
+            <option value="compliance">Compliance</option>
+            <option value="support">Support</option>
+            <option value="finance">Finance</option>
+          </select>
+          <button
+            id="askBtn"
+            class="mt-4 w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold py-3 rounded-xl transition-all active:scale-95"
+          >
+            Tanya
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div id="loading" class="hidden mt-6 text-center">
+      <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-500"></div>
+      <p class="text-slate-400 mt-2">Sedang mencari di dokumen...</p>
+    </div>
+
+    <!-- Result -->
+    <div id="result" class="mt-8 hidden">
+      <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800">
+        <h2 class="text-lg font-semibold text-indigo-400 mb-3">Jawaban</h2>
+        <div id="answer" class="prose prose-invert max-w-none text-slate-200 leading-relaxed whitespace-pre-wrap"></div>
+      </div>
+
+      <div class="mt-6">
+        <h3 class="text-md font-semibold text-slate-300 mb-3">Sumber Dokumen</h3>
+        <div id="sources" class="space-y-3"></div>
+      </div>
+    </div>
+
+    <!-- Error -->
+    <div id="error" class="hidden mt-6 p-4 bg-red-950 border border-red-800 rounded-xl text-red-200"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

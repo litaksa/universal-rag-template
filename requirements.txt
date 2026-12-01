@@ -1,0 +1,10 @@
+llama-index>=0.11.0
+llama-index-llms-gemini
+llama-index-embeddings-gemini
+llama-index-embeddings-huggingface
+llama-index-embeddings-google-genai
+sentence-transformers
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+python-dotenv>=1.0.0
+pydantic>=2.0.0

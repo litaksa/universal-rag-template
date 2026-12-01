@@ -1,0 +1,16 @@
+SOP Kepatuhan Data & Rekonsiliasi Harian
+=======================================
+
+1. Rekonsiliasi Data Harian
+   - Semua transaksi wajib direkonsiliasi setiap hari kerja.
+   - SLA penyelesaian rekonsiliasi adalah T+1 (maksimal 1 hari kerja setelah hari transaksi).
+   - Jika terdapat selisih di atas Rp 1.000.000, wajib dilaporkan ke tim Compliance dalam waktu 2 jam.
+
+2. Kebijakan Masking Data Sensitif
+   - Nomor rekening, NIK, dan nomor telepon pelanggan wajib di-masking sebelum dibagikan ke pihak luar.
+   - Format masking: 4 digit terakhir tetap terlihat, sisanya diganti dengan *.
+   - Data sensitif tidak boleh disimpan dalam bentuk plain text di log sistem.
+
+3. Retensi Dokumen
+   - Dokumen rekonsiliasi disimpan minimal 5 tahun.
+   - Akses ke dokumen hanya diberikan kepada petugas yang memiliki clearance Compliance.
